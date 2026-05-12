@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Grosso — Parrilla Argentina en San Miguel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rojo-profundo: #1a0505;
+            --rojo-oscuro: #2d0a0a;
+            --rojo-medio: #4a0f0f;
+            --rojo-claro: #7a1a1a;
+            --rojo-suave: #a83030;
+            --rojo-pastel: #d44d4d;
+            --rojo-brillante: #e85d5d;
+            --dorado: #d4af37;
+            --dorado-claro: #f0d878;
+            --blanco-hueso: #faf0e6;
+            --crema: #fff8f0;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--rojo-profundo);
+            color: var(--blanco-hueso);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ========== VELAS CAYENDO DESDE ARRIBA ========== */
+        .candle-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            overflow: hidden;
+        }
+
+        .falling-candle {
+            position: absolute;
+            width: 30px;
+            height: 70px;
+            animation: fall linear infinite;
+            opacity: 0.8;
+        }
+
+        .falling-candle svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.6));
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.9;
+            }
+            90% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .flame-flicker {
+            animation: flameFlicker 1.5s ease-in-out infinite alternate;
+            transform-origin: center bottom;
+        }
+
+        @keyframes flameFlicker {
+            0%, 100% { opacity: 1; transform: scale(1) rotate(-3deg); }
+            25% { opacity: 0.7; transform: scale(1.2) rotate(3deg); }
+            50% { opacity: 1; transform: scale(0.9) rotate(-2deg); }
+            75% { opacity: 0.8; transform: scale(1.1) rotate(2deg); }
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            background: linear-gradient(180deg, var(--rojo-profundo) 0%, var(--rojo-oscuro) 100%);
+            padding: 80px 20px 50px;
+            text-align: center;
+            position: relative;
+            border-bottom: 4px solid var(--dorado);
+            box-shadow: 0 5px 30px rgba(0,0,0,0.5);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, transparent, var(--dorado), var(--rojo-brillante), var(--dorado), transparent);
+        }
+
+        .logo-container {
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .logo-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: 6rem;
+            color: var(--dorado);
+            text-shadow: 0 0 40px rgba(212, 175, 55, 0.5), 3px 3px 6px rgba(0,0,0,0.6), 0 0 80px rgba(232, 93, 93, 0.3);
+            letter-spacing: 3px;
+            animation: glowPulse 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glowPulse {
+            0% { text-shadow: 0 0 40px rgba(212, 175, 55, 0.5), 3px 3px 6px rgba(0,0,0,0.6); }
+            100% { text-shadow: 0 0 60px rgba(212, 175, 55, 0.8), 3px 3px 6px rgba(0,0,0,0.6), 0 0 100px rgba(232, 93, 93, 0.5); }
+        }
+
+        .tagline {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--rojo-pastel);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-top: 15px;
+            text-shadow: 0 0 10px rgba(232, 93, 93, 0.3);
+        }
+
+        .divider {
+            width: 250px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--dorado), var(--rojo-brillante), var(--dorado), transparent);
+            margin: 25px auto;
+        }
+
+        /* ========== NAVEGACIÓN ========== */
+        nav {
+            background: linear-gradient(180deg, var(--rojo-oscuro), var(--rojo-medio));
+            padding: 18px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--dorado);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        nav a {
+            font-family: 'Playfair Display', serif;
+            color: var(--dorado-claro);
+            text-decoration: none;
+            margin: 0 28px;
+            font-size: 1.15rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+            font-weight: 500;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--dorado), var(--rojo-brillante));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--dorado);
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ========== SECCIONES ========== */
+        section {
+            padding: 90px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--dorado);
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: 4px;
+            font-weight: 600;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .section-subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            color: var(--rojo-pastel);
+            text-align: center;
+            margin-bottom: 55px;
+            letter-spacing: 3px;
+        }
+
+        .ornament {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--dorado);
+            margin: 25px 0;
+            letter-spacing: 15px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            background: linear-gradient(135deg, var(--rojo-oscuro) 0%, var(--rojo-medio) 50%, var(--rojo-oscuro) 100%);
+            padding: 120px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 3px solid var(--dorado);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(122, 26, 26, 0.2) 0%, transparent 70%);
+            animation: rotate 25s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--blanco-hueso);
+            margin-bottom: 25px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-shadow: 0 0 30px rgba(232, 93, 93, 0.4);
+        }
+
+        .hero p {
+            font-size: 1.6rem;
+            color: var(--rojo-pastel);
+            max-width: 750px;
+            margin: 0 auto 35px;
+            line-height: 1.9;
+            font-style: italic;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 18px 50px;
+            background: transparent;
+            border: 3px solid var(--dorado);
+            color: var(--dorado);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            margin-top: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover {
+            background: var(--dorado);
+            color: var(--rojo-profundo);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.5), 0 0 80px rgba(232, 93, 93, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* ========== NOSOTROS ========== */
+        .about {
+            background: linear-gradient(180deg, var(--rojo-profundo) 0%, var(--rojo-oscuro) 100%);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.25rem;
+            line-height: 2.1;
+            color: var(--rojo-pastel);
+        }
+
+        .about-text p {
+            margin-bottom: 25px;
+        }
+
+        .about-image {
+            position: relative;
+            border: 4px solid var(--dorado);
+            padding: 18px;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .about-image img {
+            width: 100%;
+            display: block;
+            filter: sepia(30%) saturate(1.5) brightness(0.85);
+            transition: all 0.5s ease;
+        }
+
+        .about-image:hover img {
+            filter: sepia(10%) saturate(1.8) brightness(0.95);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: -12px;
+            right: 12px;
+            bottom: 12px;
+            border: 2px solid var(--rojo-claro);
+            z-index: -1;
+        }
+
+        /* ========== ESPECIALIDADES ========== */
+        .specialties {
+            background: var(--rojo-oscuro);
+        }
+
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 45px;
+        }
+
+        .specialty-card {
+            background: linear-gradient(145deg, var(--rojo-profundo), var(--rojo-medio));
+            border: 2px solid var(--rojo-claro);
+            padding: 45px 35px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .specialty-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--dorado), var(--rojo-brillante), var(--dorado), transparent);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .specialty-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 0 0 40px rgba(232, 93, 93, 0.15);
+            border-color: var(--dorado);
+        }
+
+        .specialty-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .specialty-icon {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
+        }
+
+        .specialty-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--dorado);
+            margin-bottom: 18px;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+
+        .specialty-desc {
+            font-size: 1.15rem;
+            color: var(--rojo-pastel);
+            line-height: 1.9;
+            font-style: italic;
+        }
+
+        /* ========== HORARIO ========== */
+        .hours {
+            background: linear-gradient(180deg, var(--rojo-oscuro) 0%, var(--rojo-profundo) 100%);
+            text-align: center;
+        }
+
+        .hours-table {
+            max-width: 550px;
+            margin: 0 auto;
+            border: 3px solid var(--dorado);
+            padding: 50px;
+            background: rgba(26, 5, 5, 0.6);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.15);
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--rojo-claro);
+            font-size: 1.25rem;
+        }
+
+        .hours-row:last-child {
+            border-bottom: none;
+        }
+
+        .hours-day {
+            font-family: 'Playfair Display', serif;
+            color: var(--dorado-claro);
+            letter-spacing: 3px;
+            font-weight: 500;
+        }
+
+        .hours-time {
+            color: var(--blanco-hueso);
+            font-style: italic;
+        }
+
+        .hours-note {
+            margin-top: 35px;
+            font-size: 1.1rem;
+            color: var(--rojo-suave);
+            font-style: italic;
+        }
+
+        /* ========== OPINIONES ========== */
+        .reviews {
+            background: var(--rojo-profundo);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .review-card {
+            background: var(--rojo-oscuro);
+            border-left: 5px solid var(--dorado);
+            padding: 35px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4), 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+
+        .review-card::before {
+            content: '"';
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: var(--rojo-claro);
+            position: absolute;
+            top: 5px;
+            left: 25px;
+            opacity: 0.4;
+        }
+
+        .review-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: var(--rojo-pastel);
+            margin-bottom: 25px;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .review-author {
+            font-family: 'Playfair Display', serif;
+            color: var(--dorado);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        .review-source {
+            font-size: 0.95rem;
+            color: var(--rojo-suave);
+            margin-top: 8px;
+        }
+
+        .stars {
+            color: var(--dorado);
+            font-size: 1.3rem;
+            margin-bottom: 18px;
+            letter-spacing: 4px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ========== MAPA ========== */
+        .location {
+            background: var(--rojo-oscuro);
+            text-align: center;
+        }
+
+        .map-container {
+            max-width: 950px;
+            margin: 0 auto;
+            border: 4px solid var(--dorado);
+            padding: 12px;
+            background: var(--rojo-profundo);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 480px;
+            border: none;
+            filter: grayscale(20%) sepia(30%) saturate(1.5) contrast(1.1);
+        }
+
+        .address-box {
+            margin-top: 35px;
+            padding: 35px;
+            border: 2px solid var(--rojo-claro);
+            display: inline-block;
+            background: rgba(26, 5, 5, 0.5);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+
+        .address-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--dorado-claro);
+            letter-spacing: 2.5px;
+            line-height: 2.2;
+        }
+
+        .whatsapp-btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 15px 40px;
+            background: var(--rojo-medio);
+            color: var(--blanco-hueso);
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 3px;
+            border: 2px solid var(--dorado);
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .whatsapp-btn:hover {
+            background: var(--dorado);
+            color: var(--rojo-profundo);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* ========== GALERÍA ========== */
+        .gallery {
+            background: var(--rojo-profundo);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border: 3px solid var(--rojo-claro);
+            aspect-ratio: 1;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            border-color: var(--dorado);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4), 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+            filter: sepia(40%) saturate(1.6) brightness(0.75);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.12);
+            filter: sepia(15%) saturate(2) brightness(0.9);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(26, 5, 5, 0.95));
+            padding: 25px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay p {
+            font-family: 'Playfair Display', serif;
+            color: var(--dorado);
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: var(--rojo-profundo);
+            border-top: 4px solid var(--dorado);
+            padding: 70px 20px 35px;
+            text-align: center;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 40px;
+            background: var(--rojo-profundo);
+            border-left: 3px solid var(--dorado);
+            border-right: 3px solid var(--dorado);
+            border-top: 3px solid var(--dorado);
+            border-radius: 50% 50% 0 0;
+        }
+
+        .footer-logo {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: var(--dorado);
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .footer-text {
+            font-size: 1.15rem;
+            color: var(--rojo-pastel);
+            margin-bottom: 12px;
+            letter-spacing: 1.5px;
+        }
+
+        .footer-divider {
+            width: 120px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+            margin: 25px auto;
+        }
+
+        .social-links {
+            margin: 25px 0;
+        }
+
+        .social-links a {
+            color: var(--dorado);
+            font-size: 1.6rem;
+            margin: 0 20px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .social-links a:hover {
+            color: var(--rojo-brillante);
+            text-shadow: 0 0 20px rgba(232, 93, 93, 0.5);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            margin-top: 35px;
+            font-size: 0.95rem;
+            color: var(--rojo-claro);
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .logo-text { font-size: 3.5rem; }
+            .hero h2 { font-size: 2.2rem; }
+            .about-content { grid-template-columns: 1fr; }
+            .specialties-grid { grid-template-columns: 1fr; }
+            .reviews-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            nav a { margin: 0 12px; font-size: 0.85rem; letter-spacing: 1px; }
+            .falling-candle { width: 20px; height: 50px; }
+            .section-title { font-size: 2.2rem; }
+        }
+
+        /* ========== ANIMACIONES ========== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.9s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--rojo-profundo);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--rojo-claro);
+            border-radius: 6px;
+            border: 2px solid var(--rojo-profundo);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--rojo-suave);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== VELAS CAYENDO DESDE ARRIBA ========== -->
+    <div class="candle-rain" id="candleRain"></div>
+
+    <!-- ========== HEADER ========== -->
+    <header>
+        <div class="logo-container">
+            <h1 class="logo-text">Café Grosso</h1>
+        </div>
+        <div class="divider"></div>
+        <p class="tagline">Un Pedacito de Argentina en San Miguel</p>
+        <div class="ornament">✦ ✦ ✦</div>
+    </header>
+
+    <!-- ========== NAVEGACIÓN ========== -->
+    <nav>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#especialidades">Especialidades</a>
+        <a href="#horario">Horario</a>
+        <a href="#opiniones">Opiniones</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#galeria">Galería</a>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Bienvenidos a Café Grosso</h2>
+            <p>Donde cada taza cuenta una historia y cada bocado te transporta a las calles empedradas de Buenos Aires. La auténtica parrilla argentina, ahora en el corazón de San Miguel.</p>
+            <a href="#ubicacion" class="cta-button">Visítanos Hoy</a>
+        </div>
+    </section>
+
+    <!-- ========== NOSOTROS ========== -->
+    <section id="nosotros" class="about">
+        <h2 class="section-title fade-in">Nuestra Historia</h2>
+        <p class="section-subtitle fade-in">Tradición y pasión en cada detalle</p>
+        <div class="ornament fade-in">❦ ❦ ❦</div>
+        
+        <div class="about-content fade-in">
+            <div class="about-text">
+                <p>En Café Grosso, hemos traído lo mejor de la tradición argentina a Lima. Ubicados en la emblemática Avenida de la Marina 2593, somos mucho más que una cafetería: somos un destino gastronómico donde la calidez porteña se encuentra con la hospitalidad peruana.</p>
+                <p>Nuestra cocina honra las recetas auténticas de Argentina, desde nuestras jugosas parrillas hasta las empanadas crujientes recién horneadas. Cada plato es preparado con ingredientes de la más alta calidad y un amor inmenso por la buena mesa.</p>
+                <p>El ambiente clásico y elegante de nuestro local, con sus tonos rojos y dorados, te invita a relajarte, disfrutar de una buena conversación y dejarte seducir por los aromas del café recién molido y la parrilla encendida.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://kimi-web-img.moonshot.cn/img/png.pngtree.com/fe803612307f005404e9671f2b45fc051a8a0134.webp" alt="Interior elegante rojo de Café Grosso">
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ESPECIALIDADES ========== -->
+    <section id="especialidades" class="specialties">
+        <h2 class="section-title fade-in">Nuestras Especialidades</h2>
+        <p class="section-subtitle fade-in">Sabores que conquistan el paladar</p>
+        <div class="ornament fade-in">✦ ✦ ✦</div>
+
+        <div class="specialties-grid">
+            <div class="specialty-card fade-in">
+                <div class="specialty-icon">🥩</div>
+                <h3 class="specialty-title">Parrilla Argentina</h3>
+                <p class="specialty-desc">Cortes premium de carne argentina a la parrilla, sazonados con nuestras hierbas especiales y cocidos a la perfección sobre brasas vivas.</p>
+            </div>
+            <div class="specialty-card fade-in">
+                <div class="specialty-icon">🥟</div>
+                <h3 class="specialty-title">Empanadas Artesanales</h3>
+                <p class="specialty-desc">Empanadas de carne, pollo y jamón con queso, elaboradas a mano con masa casera y horneadas hasta dorar. ¡Irresistibles!</p>
+            </div>
+            <div class="specialty-card fade-in">
+                <div class="specialty-icon">☕</div>
+                <h3 class="specialty-title">Café de Especialidad</h3>
+                <p class="specialty-desc">Café 100% peruano de Altomayo, preparado con técnicas argentinas para una experiencia única en cada sorbo.</p>
+            </div>
+            <div class="specialty-card fade-in">
+                <div class="specialty-icon">🥪</div>
+                <h3 class="specialty-title">Sándwiches Gourmet</h3>
+                <p class="specialty-desc">Sándwiches de lomo, pechuga y vegetales con pan artesanal y aderezos secretos de la casa. Un clásico reinventado.</p>
+            </div>
+            <div class="specialty-card fade-in">
+                <div class="specialty-icon">🍰</div>
+                <h3 class="specialty-title">Pastelería Fina</h3>
+                <p class="specialty-desc">Tortas, cheesecakes y postres tradicionales argentinos que endulzarán tu visita con autenticidad y dedicación.</p>
+            </div>
+            <div class="specialty-card fade-in">
+                <div class="specialty-icon">🍕</div>
+                <h3 class="specialty-title">Pizzas Artesanales</h3>
+                <p class="specialty-desc">Pizzas estilo argentino con masa madre, ingredientes frescos y el toque especial del horno de piedra.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HORARIO ========== -->
+    <section id="horario" class="hours">
+        <h2 class="section-title fade-in">Nuestro Horario</h2>
+        <p class="section-subtitle fade-in">Te esperamos con los brazos abiertos</p>
+        <div class="ornament fade-in">❦ ❦ ❦</div>
+
+        <div class="hours-table fade-in">
+            <div class="hours-row">
+                <span class="hours-day">Lunes</span>
+                <span class="hours-time">8:00 AM — 10:00 PM</span>
+            </div>
+            <div class="hours-row">
+                <span class="hours-day">Martes</span>
+                <span class="hours-time">8:00 AM — 10:00 PM</span>
+            </div>
+            <div class="hours-row">
+                <span class="hours-day">Miércoles</span>
+                <span class="hours-time">8:00 AM — 10:00 PM</span>
+            </div>
+            <div class="hours-row">
+                <span class="hours-day">Jueves</span>
+                <span class="hours-time">8:00 AM — 10:00 PM</span>
+            </div>
+            <div class="hours-row">
+                <span class="hours-day">Viernes</span>
+                <span class="hours-time">8:00 AM — 11:00 PM</span>
+            </div>
+            <div class="hours-row">
+                <span class="hours-day">Sábado</span>
+                <span class="hours-time">8:00 AM — 11:00 PM</span>
+            </div>
+            <div class="hours-row">
+                <span class="hours-day">Domingo</span>
+                <span class="hours-time">8:00 AM — 10:00 PM</span>
+            </div>
+        </div>
+        <p class="hours-note fade-in">* Los horarios pueden variar en días festivos</p>
+    </section>
+
+    <!-- ========== OPINIONES ========== -->
+    <section id="opiniones" class="reviews">
+        <h2 class="section-title fade-in">Lo Que Dicen Nuestros Clientes</h2>
+        <p class="section-subtitle fade-in">Testimonios de quienes ya nos visitaron</p>
+        <div class="ornament fade-in">✦ ✦ ✦</div>
+
+        <div class="reviews-grid">
+            <div class="review-card fade-in">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">La comida es súper rica y desde mi punto de vista está barata a comparación de otras cafeterías. ¡Definitivamente volveré!</p>
+                <p class="review-author">— Cliente Verificado</p>
+                <p class="review-source">TikTok @escapateee</p>
+            </div>
+            <div class="review-card fade-in">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">Descubrí Café Grosso en San Miguel y quedé encantado con las empanadas y sándwiches. Un auténtico pedacito de Argentina en Lima.</p>
+                <p class="review-author">— @jameando</p>
+                <p class="review-source">TikTok Review</p>
+            </div>
+            <div class="review-card fade-in">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">Ya no tienes que irte de viaje para comer una verdadera parrilla argentina. La carne es espectacular y el ambiente te transporta a Buenos Aires.</p>
+                <p class="review-author">— Kevin Lore</p>
+                <p class="review-source">Valetecuenta.pe</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== UBICACIÓN ========== -->
+    <section id="ubicacion" class="location">
+        <h2 class="section-title fade-in">Encuéntranos</h2>
+        <p class="section-subtitle fade-in">En el corazón de San Miguel</p>
+        <div class="ornament fade-in">❦ ❦ ❦</div>
+
+        <div class="map-container fade-in">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.5!2d-77.09!3d-12.08!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c8!2sAv.+de+la+Marina+2593!5e0!3m2!1ses!2spe!4v1" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+
+        <div class="address-box fade-in">
+            <p class="address-text">
+                Av. de la Marina 2593<br>
+                San Miguel 15086, Lima<br>
+                Perú
+            </p>
+        </div>
+        <br>
+        <a href="https://wa.me/51920250107" class="whatsapp-btn fade-in" target="_blank">📱 Reservar por WhatsApp</a>
+    </section>
+
+    <!-- ========== GALERÍA ========== -->
+    <section id="galeria" class="gallery">
+        <h2 class="section-title fade-in">Galería</h2>
+        <p class="section-subtitle fade-in">Un vistazo a nuestra esencia</p>
+        <div class="ornament fade-in">✦ ✦ ✦</div>
+
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&h=400&fit=crop" alt="Café artesanal">
+                <div class="gallery-overlay">
+                    <p>Café de Especialidad</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=400&h=400&fit=crop" alt="Parrilla argentina">
+                <div class="gallery-overlay">
+                    <p>Parrilla Argentina</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&h=400&fit=crop" alt="Empanadas">
+                <div class="gallery-overlay">
+                    <p>Empanadas Artesanales</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/hips.hearstapps.com/e2952b03c94744f113b6a269c30d20fd61774b7e.jpg" alt="Ambiente elegante rojo">
+                <div class="gallery-overlay">
+                    <p>Ambiente Clásico</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&h=400&fit=crop" alt="Postres">
+                <div class="gallery-overlay">
+                    <p>Pastelería Fina</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/png.pngtree.com/fe803612307f005404e9671f2b45fc051a8a0134.webp" alt="Interior lujoso rojo">
+                <div class="gallery-overlay">
+                    <p>Salón Principal</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&h=400&fit=crop" alt="Bebidas">
+                <div class="gallery-overlay">
+                    <p>Bebidas Especiales</p>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95efdd?w=400&h=400&fit=crop" alt="Desayuno">
+                <div class="gallery-overlay">
+                    <p>Desayunos Gourmet</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <div class="footer-logo">Café Grosso</div>
+        <div class="footer-divider"></div>
+        <p class="footer-text">Av. de la Marina 2593, San Miguel 15086, Lima — Perú</p>
+        <p class="footer-text">WhatsApp: +51 920 250 107</p>
+        <p class="footer-text">Transportando gente a Buenos Aires, una taza a la vez</p>
+        
+        <div class="social-links">
+            <a href="https://tiktok.com/@cafegrosso" target="_blank">TikTok</a>
+            <a href="#" target="_blank">Instagram</a>
+            <a href="#" target="_blank">Facebook</a>
+        </div>
+
+        <div class="footer-divider"></div>
+        <p class="copyright">© 2024 Café Grosso. Todos los derechos reservados. | Hecho con ❤️ en Perú</p>
+    </footer>
+
+    <script>
+        // ========== GENERAR VELAS CAYENDO ==========
+        function createFallingCandles() {
+            const container = document.getElementById('candleRain');
+            const candleCount = 25; // Número de velas simultáneas
+            
+            const candleSVG = `
+                <svg viewBox="0 0 30 70" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="waxGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" style="stop-color:#4a0f0f"/>
+                            <stop offset="50%" style="stop-color:#7a1a1a"/>
+                            <stop offset="100%" style="stop-color:#4a0f0f"/>
+                        </linearGradient>
+                        <radialGradient id="flameGrad" cx="50%" cy="80%" r="50%">
+                            <stop offset="0%" style="stop-color:#fff5e0"/>
+                            <stop offset="30%" style="stop-color:#ffd700"/>
+                            <stop offset="70%" style="stop-color:#ff4500"/>
+                            <stop offset="100%" style="stop-color:transparent"/>
+                        </radialGradient>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <rect x="8" y="45" width="14" height="20" fill="url(#waxGrad)" rx="2"/>
+                    <rect x="10" y="42" width="10" height="5" fill="#d4af37" rx="1"/>
+                    <rect x="11" y="20" width="8" height="25" fill="url(#waxGrad)" rx="2"/>
+                    <ellipse cx="15" cy="20" rx="4" ry="1.5" fill="#a83030"/>
+                    <line x1="15" y1="20" x2="15" y2="14" stroke="#333" stroke-width="0.8"/>
+                    <ellipse class="flame-flicker" cx="15" cy="11" rx="5" ry="8" fill="url(#flameGrad)" filter="url(#glow)"/>
+                    <ellipse class="flame-flicker" cx="15" cy="13" rx="2.5" ry="4" fill="#fff" opacity="0.8"/>
+                </svg>
+            `;
+
+            for (let i = 0; i < candleCount; i++) {
+                const candle = document.createElement('div');
+                candle.className = 'falling-candle';
+                candle.innerHTML = candleSVG;
+                
+                // Posición horizontal aleatoria
+                candle.style.left = Math.random() * 100 + '%';
+                
+                // Duración de caída aleatoria entre 8 y 15 segundos
+                const duration = 8 + Math.random() * 7;
+                candle.style.animationDuration = duration + 's';
+                
+                // Retraso aleatorio para que no caigan todas juntas
+                candle.style.animationDelay = Math.random() * 10 + 's';
+                
+                // Tamaño variable
+                const scale = 0.7 + Math.random() * 0.6;
+                candle.style.transform = `scale(${scale})`;
+                
+                container.appendChild(candle);
+            }
+        }
+
+        createFallingCandles();
+
+        // ========== ANIMACIÓN DE ENTRADA AL SCROLL ==========
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -60px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // ========== SMOOTH SCROLL ==========
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // ========== EFECTO PARALLAX SUTIL ==========
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroBefore = document.querySelector('.hero::before');
+            if (heroBefore) {
+                heroBefore.style.transform = `rotate(${scrolled * 0.08}deg)`;
+            }
+        });
+    </script>
+</body>
+</html>
